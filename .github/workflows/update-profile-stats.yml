@@ -1,0 +1,63 @@
+name: Update profile stats
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # Daily at 01:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-cards:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v6
+
+      - name: Generate GitHub stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=untitledfyle&show_icons=true&hide_border=true&theme=github_dark&rank_icon=github
+          path: profile/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Check for public repositories with language data
+        id: language-data
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const repos = await github.paginate(github.rest.repos.listForUser, {
+              username: context.repo.owner,
+              type: "owner",
+              visibility: "public",
+              per_page: 100,
+              sort: "updated"
+            });
+            const hasLanguageData = repos.some((repo) => Boolean(repo.language));
+            core.setOutput("available", hasLanguageData ? "true" : "false");
+
+      - name: Generate top languages card
+        if: steps.language-data.outputs.available == 'true'
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=untitledfyle&layout=compact&langs_count=6&hide_border=true&theme=github_dark
+          path: profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Commit updated cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          if git diff --cached --quiet; then
+            echo "No profile-card changes to commit."
+          else
+            git commit -m "chore: update GitHub profile stats"
+            git push
+          fi
