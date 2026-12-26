@@ -52,27 +52,26 @@ A student-focused portal built to bring school activities and community features
 
 **Tech:** React · Vite · Supabase
 
-<!-- Add the public repository URL here when ready. -->
+<!-- Replace this comment with your public repository link when ready. -->
 
 ### 📸 Farewell Photo Booth
 A web-based photo booth project created for a school farewell event.
 
-<!-- Add the public repository URL here when ready. -->
+<!-- Replace this comment with your public repository link when ready. -->
 
 ### 🎅 Secret Santa Website
 A website created to support a Secret Santa activity.
 
-<!-- Add the public repository URL here when ready. -->
+<!-- Replace this comment with your public repository link when ready. -->
 
 ## GitHub Stats
 
 <div align="center">
 
-![Sugesh's GitHub stats](https://github-readme-stats.vercel.app/api?username=untitledfyle&show_icons=true&hide_border=true&theme=github_dark&rank_icon=github)
+<img src="./profile/stats.svg" alt="Sugesh's GitHub stats" height="180" />
+<img src="./profile/top-langs.svg" alt="Sugesh's top languages" height="180" />
 
-![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=untitledfyle&layout=compact&hide_border=true&theme=github_dark)
-
-![GitHub Streak](https://streak-stats.demolab.com?user=untitledfyle&theme=github-dark-blue&hide_border=true)
+[![GitHub Streak](https://streak-stats.demolab.com?user=untitledfyle&theme=github-dark-blue&hide_border=true)](https://github.com/untitledfyle)
 
 </div>
 
